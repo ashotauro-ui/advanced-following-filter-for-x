@@ -1,0 +1,10 @@
+{
+  "manifest_version":3,"version":"1.0.0","name":"Advanced Following Filter for X.com",
+  "description":"Filter your Following feed on X by author, time window and engagement.",
+  "permissions":["storage"],
+  "content_scripts":[
+    {"matches":["https://x.com/*","https://twitter.com/*"],"js":["filter.js"],"world":"MAIN","run_at":"document_start"},
+    {"matches":["https://x.com/*","https://twitter.com/*"],"js":["settings.js"],"run_at":"document_start"}
+  ],
+  "action":{"default_title":"Advanced Following Filter for X.com","default_popup":"popup.html"}
+}

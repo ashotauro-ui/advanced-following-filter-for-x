@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Advanced Following Filter for X.com</title>
+<style>
+body{font:14px/1.5 system-ui;width:310px;margin:18px;color:#153434}h1{font-size:17px;margin:0}label{display:flex;justify-content:space-between;align-items:center;margin:12px 0}select,button{padding:7px;border-radius:7px;border:1px solid #abc;background:white;color:inherit;font:inherit}button{background:#155552;color:white;border:none;width:100%;cursor:pointer;font-weight:600}p{font-size:13px;color:#456;overflow-wrap:anywhere}input{accent-color:#155552}#status{background:#e8f4f2;padding:10px;border-radius:8px}
+</style>
+<h1>Advanced Following Filter for X.com</h1>
+<p id="status" role="status">Checking this tab…</p>
+<label>Filter Following<input type="checkbox" id="enabled" checked></label>
+<label>Posts per author<select id="limit"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Time window<select id="hours"><option value="12">12 hours</option><option value="24" selected>24 hours</option><option value="48">48 hours</option><option value="168">Week (7 days)</option><option value="720">Month (30 days)</option></select></label>
+<label>Show latest older post if none qualify<input id="fallback" type="checkbox" checked></label>
+<label>Select by<select id="rank"><option value="engagement">Engagement</option><option value="hourly">Engagement per hour</option><option value="likes">Likes</option><option value="recent">Most recent</option><option value="rate">Engagement / views</option></select></label>
+<label>Display order<select id="display"><option value="hourly">Engagement per hour</option><option value="engagement">Total engagement</option><option value="recent">Chronological (newest first)</option></select></label>
+<p id="hourHint" hidden>Likes + twice the reposts and replies, divided by hours since posting. The first hour counts as one full hour.</p>
+<label>Preload older batches<select id="depth"><option value="0">Off</option><option value="4">4</option><option value="12" selected>12</option><option value="30">30</option></select></label>
+<label>Wait up to 20 seconds to rank older batches<input id="waitForPreload" type="checkbox"></label>
+<label>Requested batch size<select id="count"><option value="0">X default</option><option>50</option><option selected>100</option></select></label>
+<label>Include reposts<input id="reposts" type="checkbox"></label>
+<label>Include replies<input id="replies" type="checkbox"></label>
+<details><summary>Track specific accounts (optional)</summary><p>Paste your full list of @handles for an account-by-account completion check. Separate with spaces or commas. This does not fetch missing posts.</p><textarea aria-label="Followed accounts" id="roster" rows="3" style="width:97%"></textarea></details><p>Preloading makes additional Following requests while you read. Without a list, completion applies only to available posts.</p>
+<button id="save">Save and reload X</button><script src="popup.js"></script></html>

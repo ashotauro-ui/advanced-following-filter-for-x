@@ -1,0 +1,93 @@
+Advanced Following Filter for X.com 1.0.0 for desktop Chrome, Edge and Firefox (temporary installation)
+
+Choose Select by > Engagement per hour and Save and reload X.
+The score is (likes + 2 × reposts + 2 × replies) divided by the age in
+hours, using a minimum of one hour. It averages engagement since posting.
+Posts under an hour old use their accumulated score. More recent posts
+win ties. This selects posts per author within a batch. Display order separately sorts the winners across authors by engagement
+per hour (default), total engagement or newest first. Threads stay together. The latest older post fallback stays unchanged.
+
+Time window uses rolling 12, 24 or 48 hours, one week (7 days), or one month (30 days). The default remains 24 hours.
+Open Following and start reading. After the first recognised fetch response,
+the extension requests older pages sequentially from X in the same tab.
+The first page appears without waiting for older batches by default.
+Enable the optional wait to include batches ready within 20 seconds.
+Preloading continues while you read. When X requests a
+matching next page, available batches are combined and ranked before display.
+There is no automatic scrolling or automatic reload. Continue from here
+remains a manual fallback that reloads the tab if native paging stalls.
+
+Preload older batches defaults to 12. Choose 4, 12, 30 or Off. Save and
+reload X to apply. Larger queues use more data and memory. Additional
+requests count towards X limits. The extension spaces preloads by at least
+1.5 seconds and pauses for errors or repeated cursors. Queued text is held
+in page memory, with a soft limit of 12 million characters. Keep the tab
+visible. Refresh when switching accounts. XHR, unsupported request bodies,
+missing cursors and server restrictions may leave the feed on ordinary
+loading. The popup reports the queue status when available.
+
+The in-page notice appears at the bottom when X explicitly signals the end
+of available results. X may never emit that signal. A stalled feed, error or
+empty batch does not prove you have seen every account.
+
+For the account check, expand Track specific accounts and paste the handles
+you follow. Save and reload X. The popup tracks progress across manual
+continuations. The completion notice appears once every listed account has
+had a recognised post on screen and you reach the bottom. Visibility does
+not establish that you read the post. A missing or inactive account can
+leave the list incomplete. The list stays in local extension storage and
+does not update automatically. No separate requests are made to profiles.
+
+Continuation briefly places a cursor, selected post IDs, viewed account handles and
+ID aliases in X's same-tab session storage, accessible to page scripts.
+The next page consumes and removes this record on startup and rejects data
+more than 30 seconds old. No post text is saved to disk by the extension. A regular refresh does
+not create a continuation record.
+
+The older-post fallback is enabled by default. When an author has no eligible
+post in the selected window, their latest eligible older post in the first
+batch containing them is kept, regardless of engagement. This works as you
+scroll, with no additional age limit. Reply and repost preferences still apply.
+Use chronological Following for the most reliable result. A later response
+cannot replace a selection already displayed. X may omit accounts entirely.
+This extension does not independently fetch your follow list or visit profiles.
+Uncheck Show latest older post if none qualify to restore a strict time window.
+
+For Chromium browsers, replace the old extension files in the folder containing manifest.json.
+Reload Advanced Following Filter for X.com at chrome://extensions, then refresh X and select
+Following. If installing from scratch, extract the archive, enable Developer
+mode and use Load unpacked on the folder containing manifest.json.
+
+Use the extension icon in the browser toolbar to see the latest batch
+counts and change options. Save and reload X applies them to a fresh feed.
+If X rejects the larger count, choose X default. To see the full timeline,
+turn off Filter Following and save. Disable the extension and reload X to
+remove the network hooks entirely.
+
+How it works
+The extension runs at document start. It asks for 100 entries where the
+existing Following GET request has an adjustable count. X can return fewer.
+It filters the JSON for recognised HomeLatestTimeline and HomeFollowingTimeline
+responses before returning a fetch response or exposing completed XHR data.
+X renders the reordered entries and may handle special rows separately. The extension does not auto-scroll. A final local check hides duplicate
+native articles and visibly labelled replies that escaped parsing on Following.
+This can leave gaps in some layouts. Preloads go only to X. No third-party service receives feed data.
+
+One eligible post per author in the past 24 hours is the default. Engagement
+equals likes plus twice the replies and twice the reposts. Each response is
+ranked as a batch. The first batch containing an author fills available slots.
+Later pages cannot replace a post already delivered. A normal browser reload restarts the selection. This does not scan a complete day
+across all server pages. Times are rolling. Unknown formats, ads, cached
+entries and unrecognised requests can pass through unchanged. A page with
+no eligible posts may look empty. X may change its request or data format.
+The diagnostic count refers to the most recent recognised response in this tab.
+
+Validation
+Run node tests/order.js and node tests/queue.js and node tests/tab.js and node tests/transport.js and node tests/bottom.js for simulated fetch and XHR response tests.
+Live X compatibility has not been verified.
+
+The extension recognises nested post fields, numeric user IDs and post timestamps
+encoded in status IDs. Tab detection and response filtering are independent.
+The popup gives aggregate counts for a response with no usable posts.
+If the latest batch is empty, wait for another batch and check the counts.
+The label may be inferred from typography on English Home layouts.
