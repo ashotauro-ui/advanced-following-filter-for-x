@@ -38,3 +38,9 @@ The extension reads and filters feed responses on x.com and twitter.com. Setting
 [Detailed guide](GUIDE.txt) · [Build and test instructions](BUILD.md)
 
 Independent project, unaffiliated with X.
+
+## Support the project
+
+If this extension has made your Following feed more enjoyable, you can shout me a coffee. Thanks for supporting the time I spend keeping it working as X changes.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ashotauro)
