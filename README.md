@@ -1,22 +1,18 @@
 # <img src="icons/top-96.png" width="42" alt="X TOP" align="absmiddle"> Advanced Following Filter for X.com
 
-I like the **Following** tab because I get to choose who I hear from. What frustrated me was how often I’d open X, scroll through half a dozen posts from the same person and miss the one post someone else had made that day.
+When using X.com, I like using the **Following** tab because I can control whose posts I see. Also, the posts are presented in chronological order. One limitation, however, is that you often see multiple posts in succession from the same poster, when I am only interested in their best posts, and not necessarily their reposts and replies to other posts. 
 
 I didn’t want to unfollow people just because they posted a lot. I wanted to see one good post from each of them, then decide whose profile to dive into. That’s why I built this extension.
 
-## New in v1.1.0
-
-Pin **X TOP** to your browser toolbar. **Click** to open X.com in a new tab. **Right-click → Filter settings** to adjust the filter. Open settings from an X tab to see feed statistics and use **Save and reload X**.
-
-[Latest release](https://github.com/ashotauro-ui/advanced-following-filter-for-x/releases/latest) · [Download for your browser](#download-v110)
-
 ## How it works
 
-The extension filters batches of posts before X displays them in the usual Following tab. By default, it picks one post per author from the past 24 hours. If someone hasn’t posted in that window, it can show their latest older post instead.
+The extension filters your following feed before displaying it to you. By default, it picks one post per author from the past 24 hours. You can select your own time window, from 12 hours to 30 days. If someone has posted multiple times in that time window, it selects their top 1-3 posts by engagement, time of posting etc. If someone hasn’t posted in that window, it shows their latest older post instead. This feature is good for ensuring you see posts from good quality posters who do not post very often.
 
-**Select by** chooses each author’s best post. **Display order** sorts the winners across authors. Try *Engagement per hour* for both to give a promising new post a chance against one that’s had all day to collect likes.
+Filters:
 
-Each like earns one point and each reply or repost earns two. The hourly score divides those points by the post’s age in hours, with a minimum of one hour.
+**Select by** defines how the posts to display are ranked in order to present the top 1-3 results. **Display order** determines how the top post of each posters are ordered/sorted. For example, *Engagement per hour* ranks posts by engagement per unit of time so recent posts are given a better chance of being displayed, even if a post made, say, 48 hours ago, has higher levels of engagement overall.
+
+In terms of ranking engagemenment, each like earns one point and each reply or repost earns two. The hourly score divides those points by the post’s age in hours, with a minimum of one hour.
 
 ## Download v1.1.0
 
