@@ -1,18 +1,23 @@
 # <img src="icons/top-96.png" width="42" alt="X TOP" align="absmiddle"> Advanced Following Filter for X.com
 
-When using X.com, I like using the **Following** tab because I can control whose posts I see. Also, the posts are presented in chronological order. One limitation, however, is that you often see multiple posts in succession from the same poster, when I am only interested in their best posts, and not necessarily their reposts and replies to other posts. 
+I like X’s **Following** tab because I choose who I hear from. But sometimes I’d scroll past a dozen posts from one person and miss the only thing someone else had posted all week.
 
-I didn’t want to unfollow people just because they posted a lot. I wanted to see 1-3 good posts from each of person I follow, so my feed is optimised to scan my favourite posters quickly. I wanted to review interesting new content from quality posters quickly then move on with my day (without being sucked into doomscrolling). That’s why I built this extension.
+I didn’t want to unfollow people just because they posted a lot. I wanted to catch up on one or two good posts from each person I follow, then get on with my day without getting sucked into doomscrolling. That’s why I built this extension.
 
 ## How it works
 
-The extension filters your **Following** feed before displaying it to you. I allows you to chose between 1-3 posts per author for a selected time period (default is 1 post). You can select your own time window, from 12 hours to 30 days. If someone has posted multiple times in that time window, it selects their top 1-3 posts by engagement, time of posting etc. If someone hasn’t posted in that window, it shows their latest older post instead. This feature is good for ensuring you see posts from good quality posters who do not post very often.
+By default, the extension shows **one post per account from the past 24 hours** in your Following feed. You can choose up to three posts per account and set a time window of 12 hours, 24 hours, 48 hours, 7 days or 30 days. Replies and reposts are off by default.
 
-Filters:
+To help you catch posts from people who rarely post, the filter can show their latest eligible older post if none qualify within your time window. Turn off **Show latest older post if none qualify** for a strict cut-off.
 
-**Select by** defines how the posts to display are ranked in order to present the top 1-3 results. **Display order** determines how the top post of each posters are ordered/sorted. For example, *Engagement per hour* ranks posts by engagement per unit of time so recent posts are given a better chance of being displayed, even if a post made, say, 48 hours ago, has higher levels of engagement overall.
+### Choosing and ordering posts
 
-In terms of ranking engagemenment, each like earns one point and each reply or repost earns two. The hourly score divides those points by the post’s age in hours, with a minimum of one hour.
+- **Select by** decides which posts to keep from each account. Choose engagement, engagement per hour, likes, most recent or engagement relative to views.
+- **Display order** decides how to arrange the selected posts from all accounts. Choose engagement per hour, total engagement or newest first.
+
+For example, set **Select by** to **Likes** and **Display order** to **Chronological (newest first)**. With a limit of one post per account, you’ll see each person’s most liked post, starting with the newest of those posts.
+
+Each like earns one point. Each reply or repost earns two. **Engagement per hour** divides the total by the post’s age in hours, counting the first hour as a full hour. A two-hour-old post with 20 points scores 10 per hour, ahead of a ten-hour-old post with 50 points that scores 5 per hour.
 
 ## Download v1.1.0
 
@@ -27,11 +32,23 @@ In terms of ranking engagemenment, each like earns one point and each reply or r
 
 **Upgrading from v1.0.0 on Chrome, Edge or Brave?** Extract the new ZIP over the old files in the same folder, including the new `icons` folder. Reload the extension on your browser’s extensions page and refresh X. The new menu permission lets you open filter settings from the toolbar.
 
+## Using the toolbar
+
+Pin **X TOP** to your browser toolbar. Click the icon to open X.com in a new tab.
+
+To change the filter, open the **Following** tab on X, right-click the toolbar icon and choose **Filter settings**. Adjust your preferences, then click **Save and reload X**.
+
+### Preview for v1.2.0
+
+The v1.2.0 development build adds **Always open X.com on Following**. This option is on by default and selects Following once when you visit Home with English tab labels. You can still switch to **For You** at any time. Turn the option off in **Filter settings** to keep X’s remembered tab.
+
+The v1.1.0 downloads above don’t include this option.
+
 ## What to expect
 
-- Choose a window from 12 hours to 30 days and up to three posts per account. Replies and reposts are optional.
-- Older batches load in the background. An optional wait of up to 20 seconds lets the first comparison include more posts.
-- The extension can only compare posts X supplies. Later batches can’t replace a post already displayed. It can miss accounts, and changes to X may interrupt filtering.
+The extension can only compare posts that X supplies. It loads older batches in the background. If you’d like it to compare more posts before showing the first results, enable **Wait up to 20 seconds to rank older batches**.
+
+Later batches can’t replace posts you’ve already seen, so you may miss some accounts or a more popular post from the same person. Changes to X can also interrupt filtering.
 
 ## Privacy
 
