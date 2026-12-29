@@ -2,11 +2,11 @@
 
 When using X.com, I like using the **Following** tab because I can control whose posts I see. Also, the posts are presented in chronological order. One limitation, however, is that you often see multiple posts in succession from the same poster, when I am only interested in their best posts, and not necessarily their reposts and replies to other posts. 
 
-I didn’t want to unfollow people just because they posted a lot. I wanted to see one good post from each of them, then decide whose profile to dive into. That’s why I built this extension.
+I didn’t want to unfollow people just because they posted a lot. I wanted to see 1-3 good posts from each of person I follow, so my feed is optimised to scan my favourite posters quickly. I wanted to review interesting new content from quality posters quickly then move on with my day (without being sucked into doomscrolling). That’s why I built this extension.
 
 ## How it works
 
-The extension filters your following feed before displaying it to you. By default, it picks one post per author from the past 24 hours. You can select your own time window, from 12 hours to 30 days. If someone has posted multiple times in that time window, it selects their top 1-3 posts by engagement, time of posting etc. If someone hasn’t posted in that window, it shows their latest older post instead. This feature is good for ensuring you see posts from good quality posters who do not post very often.
+The extension filters your **Following** feed before displaying it to you. I allows you to chose between 1-3 posts per author for a selected time period (default is 1 post). You can select your own time window, from 12 hours to 30 days. If someone has posted multiple times in that time window, it selects their top 1-3 posts by engagement, time of posting etc. If someone hasn’t posted in that window, it shows their latest older post instead. This feature is good for ensuring you see posts from good quality posters who do not post very often.
 
 Filters:
 
