@@ -1,4 +1,4 @@
-Advanced Following Filter for X.com 1.0.0 for desktop Chrome, Edge and Firefox (temporary installation)
+Advanced Following Filter for X.com 1.1.0 for desktop Chrome, Edge and Firefox (temporary installation)
 
 Choose Select by > Engagement per hour and Save and reload X.
 The score is (likes + 2 × reposts + 2 × replies) divided by the age in
@@ -24,14 +24,14 @@ requests count towards X limits. The extension spaces preloads by at least
 in page memory, with a soft limit of 12 million characters. Keep the tab
 visible. Refresh when switching accounts. XHR, unsupported request bodies,
 missing cursors and server restrictions may leave the feed on ordinary
-loading. The popup reports the queue status when available.
+loading. The settings page reports the queue status when available.
 
 The in-page notice appears at the bottom when X explicitly signals the end
 of available results. X may never emit that signal. A stalled feed, error or
 empty batch does not prove you have seen every account.
 
 For the account check, expand Track specific accounts and paste the handles
-you follow. Save and reload X. The popup tracks progress across manual
+you follow. Save and reload X. The settings page tracks progress across manual
 continuations. The completion notice appears once every listed account has
 had a recognised post on screen and you reach the bottom. Visibility does
 not establish that you read the post. A missing or inactive account can
@@ -58,7 +58,8 @@ Reload Advanced Following Filter for X.com at chrome://extensions, then refresh 
 Following. If installing from scratch, extract the archive, enable Developer
 mode and use Load unpacked on the folder containing manifest.json.
 
-Use the extension icon in the browser toolbar to see the latest batch
+Click X TOP to open X.com in a new tab. Right-click the icon on an X tab
+and choose Filter settings to see the latest batch
 counts and change options. Save and reload X applies them to a fresh feed.
 If X rejects the larger count, choose X default. To see the full timeline,
 turn off Filter Following and save. Disable the extension and reload X to
@@ -88,6 +89,6 @@ Live X compatibility has not been verified.
 
 The extension recognises nested post fields, numeric user IDs and post timestamps
 encoded in status IDs. Tab detection and response filtering are independent.
-The popup gives aggregate counts for a response with no usable posts.
+The settings page gives aggregate counts for a response with no usable posts.
 If the latest batch is empty, wait for another batch and check the counts.
 The label may be inferred from typography on English Home layouts.

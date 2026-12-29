@@ -1,8 +1,14 @@
-# Advanced Following Filter for X.com
+# <img src="icons/top-96.png" width="42" alt="X TOP" align="absmiddle"> Advanced Following Filter for X.com
 
 I like the **Following** tab because I get to choose who I hear from. What frustrated me was how often I’d open X, scroll through half a dozen posts from the same person and miss the one post someone else had made that day.
 
 I didn’t want to unfollow people just because they posted a lot. I wanted to see one good post from each of them, then decide whose profile to dive into. That’s why I built this extension.
+
+## New in v1.1.0
+
+Pin **X TOP** to your browser toolbar. **Click** to open X.com in a new tab. **Right-click → Filter settings** to adjust the filter. Open settings from an X tab to see feed statistics and use **Save and reload X**.
+
+[Latest release](https://github.com/ashotauro-ui/advanced-following-filter-for-x/releases/latest) · [Download for your browser](#download-v110)
 
 ## How it works
 
@@ -12,18 +18,18 @@ The extension filters batches of posts before X displays them in the usual Follo
 
 Each like earns one point and each reply or repost earns two. The hourly score divides those points by the post’s age in hours, with a minimum of one hour.
 
-## Download v1.0.0
+## Download v1.1.0
 
 | Desktop browser | Download | Installation |
 | --- | --- | --- |
-| Chrome, Edge or Brave | [Chrome ZIP](downloads/Advanced-Following-Filter-for-X-Chrome-v1.0.0.zip?raw=true) | Extract and load unpacked |
-| Firefox 140 or later | [Firefox test ZIP](downloads/Advanced-Following-Filter-for-X-Firefox-v1.0.0.zip?raw=true) | Temporary, unsigned |
+| Chrome, Edge or Brave | [Chrome ZIP](downloads/Advanced-Following-Filter-for-X-Chrome-v1.1.0.zip?raw=true) | Extract and load unpacked |
+| Firefox 140 or later | [Firefox test ZIP](downloads/Advanced-Following-Filter-for-X-Firefox-v1.1.0.zip?raw=true) | Temporary, unsigned |
 
 **Chrome, Edge or Brave** — Extract the ZIP to a folder you’ll keep. Open your browser’s extensions page, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
 
-**Firefox** — Extract the ZIP, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json`. Firefox removes the temporary extension when it restarts. This build hasn’t been signed by Mozilla or tested in a live Firefox session.
+**Firefox** — Extract the ZIP, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json`. Firefox removes the temporary extension when it restarts. This test build is unsigned.
 
-Refresh X, open **Following** and click the extension icon to adjust the settings. Choose **Save and reload X** to apply them.
+**Upgrading from v1.0.0 on Chrome, Edge or Brave?** Extract the new ZIP over the old files in the same folder, including the new `icons` folder. Reload the extension on your browser’s extensions page and refresh X. The new menu permission lets you open filter settings from the toolbar.
 
 ## What to expect
 
