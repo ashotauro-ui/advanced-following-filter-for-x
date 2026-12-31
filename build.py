@@ -14,10 +14,10 @@ for target in ("Chrome", "Firefox"):
         manifest["browser_specific_settings"] = json.loads(
             (root / "firefox.json").read_text(encoding="utf-8")
         )
-    file = out / f"Advanced-Following-Filter-for-X-{target}-v{manifest['version']}.zip"
+    file = out / f"X.com-Following-Filter-and-Time-Limiter-{target}-v{manifest['version']}.zip"
     with ZipFile(file, "w") as archive:
         archive.writestr(ZipInfo("manifest.json"), json.dumps(manifest, indent=2), ZIP_DEFLATED)
-        for name in ("filter.js", "settings.js", "popup.js", "popup.html", "GUIDE.txt", "background.js", *manifest["icons"].values()):
+        for name in ("timer.js", "filter.js", "settings.js", "popup.js", "popup.html", "GUIDE.txt", "background.js", *manifest["icons"].values()):
             archive.writestr(ZipInfo(name), (root / name).read_bytes(), ZIP_DEFLATED)
     with ZipFile(file) as archive:
         assert archive.testzip() is None

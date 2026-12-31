@@ -1,8 +1,12 @@
 (async()=>{
  const api=globalThis.browser || chrome;
- const fields=[...document.querySelectorAll('input,select,textarea')], status=document.getElementById('status');
- const {dhNativeSettings:v={}}=await api.storage.local.get('dhNativeSettings');
+ const fields=[...document.querySelectorAll('input,select')], status=document.getElementById('status');
+ const {dhNativeSettings:feed={},feedLimit:clock={}}=await api.storage.local.get(['dhNativeSettings','feedLimit']);
+ const v={...feed,...clock};
  for(const f of fields)if(f.id in v){if(f.type==='checkbox')f.checked=v[f.id];else f.value=v[f.id];}
+ const toggle=document.getElementById('timeEnabled');
+ const showClock=()=>{document.getElementById('clockFields').disabled=!toggle.checked;};
+ toggle.addEventListener('change',showClock);showClock();
  const rank=document.getElementById('rank');
  const order=document.getElementById('display');
  const updateHint=()=>{document.getElementById('hourHint').hidden=rank.value!=='hourly'&&order.value!=='hourly';};
@@ -26,9 +30,18 @@
  await refresh();
  if(tabId!==null)setInterval(refresh,1200);
  save.onclick=async()=>{
-   const settings={};
-   for(const f of fields)settings[f.id]=f.type==='checkbox'?f.checked:['rank','display','roster'].includes(f.id)?f.value:Number(f.value);
-   await api.storage.local.set({dhNativeSettings:settings});
+   const settings={},feedLimit={};
+   for(const f of fields){
+     const timer=f.closest('#clock');
+     if(timer && toggle.checked && !f.reportValidity())return;
+     if(timer && !toggle.checked && f.required){
+       const {rangeOverflow,rangeUnderflow,stepMismatch}=f.validity;
+       if(!f.value||rangeOverflow||rangeUnderflow||stepMismatch)f.value=f.defaultValue;
+     }
+     const target=timer?feedLimit:settings;
+     target[f.id]=f.type==='checkbox'?f.checked:['rank','display','scope','resetAt'].includes(f.id)?f.value:Number(f.value);
+   }
+   await api.storage.local.set({dhNativeSettings:settings,feedLimit});
    saved=true;
    if (connected) {
      try {

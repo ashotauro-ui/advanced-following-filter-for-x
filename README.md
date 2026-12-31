@@ -1,8 +1,10 @@
-# <img src="icons/top-96.png" width="42" alt="X TOP" align="absmiddle"> Advanced Following Filter for X.com
+# <img src="icons/top-96.png" width="42" alt="X TOP" align="absmiddle"> X.com Following Filter and Time Limiter
 
 I like X’s **Following** tab because I choose who I hear from. But sometimes I’d scroll past a dozen posts from one person and miss the only thing someone else had posted all week.
 
 I didn’t want to unfollow people just because they posted a lot. I wanted to catch up on one or two good posts from each person I follow, then get on with my day without getting sucked into doomscrolling. That’s why I built this extension.
+
+**New in v1.3.3:** Set optional daily or session time limits for Following, For You or both, with a countdown and a break screen. Temporarily disable or re-enable the Following filter using the quick toggle without resetting your time allowance.
 
 ## How it works
 
@@ -19,12 +21,12 @@ For example, set **Select by** to **Likes** and **Display order** to **Chronolog
 
 Each like earns one point. Each reply or repost earns two. **Engagement per hour** divides the total by the post’s age in hours, counting the first hour as a full hour. A two-hour-old post with 20 points scores 10 per hour, ahead of a ten-hour-old post with 50 points that scores 5 per hour.
 
-## Download v1.1.0
+## Download v1.3.3
 
 | Desktop browser | Download | Installation |
 | --- | --- | --- |
-| Chrome, Edge or Brave | [Chrome ZIP](downloads/Advanced-Following-Filter-for-X-Chrome-v1.1.0.zip?raw=true) | Extract and load unpacked |
-| Firefox 140 or later | [Firefox test ZIP](downloads/Advanced-Following-Filter-for-X-Firefox-v1.1.0.zip?raw=true) | Temporary, unsigned |
+| Chrome, Edge or Brave | [Chrome ZIP](downloads/X.com-Following-Filter-and-Time-Limiter-Chrome-v1.3.3.zip?raw=true) | Extract and load unpacked |
+| Firefox 140 or later | [Firefox test ZIP](downloads/X.com-Following-Filter-and-Time-Limiter-Firefox-v1.3.3.zip?raw=true) | Temporary, unsigned |
 
 **Chrome, Edge or Brave** — Extract the ZIP to a folder you’ll keep. Open your browser’s extensions page, enable **Developer mode**, click **Load unpacked** and select the folder containing `manifest.json`.
 
@@ -34,15 +36,27 @@ Each like earns one point. Each reply or repost earns two. **Engagement per hour
 
 ## Using the toolbar
 
-Pin **X TOP** to your browser toolbar. Click the icon to open X.com in a new tab.
+Pin **X.com Following Filter and Time Limiter** (the X TOP icon) to your browser toolbar. Click the icon to open X.com in a new tab.
 
 To change the filter, open the **Following** tab on X, right-click the toolbar icon and choose **Filter settings**. Adjust your preferences, then click **Save and reload X**.
 
-### Preview for v1.2.0
+### Quick filter toggle (v1.3.3)
 
-The v1.2.0 development build adds **Always open X.com on Following**. This option is on by default and selects Following once when you visit Home with English tab labels. You can still switch to **For You** at any time. Turn the option off in **Filter settings** to keep X’s remembered tab.
+Click **Disable filter** alongside the countdown on Following to reload X's original, unfiltered feed. Click **Enable filter** to reload and restore your saved filter preferences. Both actions start again at the top of the feed. Previously removed posts are restored insofar as X serves them again; the extension cannot retrieve posts X no longer supplies.
 
-The v1.1.0 downloads above don’t include this option.
+The temporary bypass belongs to the current tab and survives a normal refresh. Closing the tab or saving options from it restores the saved filter state. The timer remains independent and its accumulated usage is not reset. You can use the toggle even with the timer switched off.
+
+Uncheck **Show quick filter toggle** in Filter settings to hide the button. If another tab is already bypassed, it retains its Enable filter button until you re-enable it or close that tab. **Filter Following** remains the global on/off setting.
+
+### Feed time limit
+
+Right-click **X TOP → Filter settings**, select **Enable time limit** under **Timer settings** and choose a daily allowance. The timer starts off disabled. Try one minute to check the countdown, warning and block. The default allowance is 15 minutes across both Home feeds. For a session limit, enter a second allowance in minutes. Five minutes away from active feed use starts a fresh session.
+
+The timer only counts the focused feed and pauses after 60 seconds without input. Daily usage is shared by tabs in the same browser profile and resets at midnight or a local time you choose. Disable **Allow five extra minutes** to hide the extra-time button on the limit screen. You can still change settings. Messages, profiles, individual posts, search and bookmarks remain accessible.
+
+**Always open X.com on Following** is enabled by default. Switch to For You at any time. To keep X’s remembered tab, disable this option. Automatic tab selection and limiting just one feed rely on English tab labels.
+
+The optional account checklist has been removed. Existing lists are deleted when you update the same installation.
 
 ## What to expect
 
@@ -52,9 +66,9 @@ Later batches can’t replace posts you’ve already seen, so you may miss some 
 
 ## Privacy
 
-The extension reads and filters feed responses on x.com and twitter.com. Settings and your optional list of handles stay in local extension storage. Preloading makes additional requests to X. Manual continuation briefly stores post and account identifiers and a paging cursor in the tab’s session storage. No analytics or third-party feed service is used.
+The extension reads and filters feed responses on x.com and twitter.com. Settings and usage totals with timing information stay in local extension storage. Preloading makes additional requests to X. The quick toggle stores a single bypass flag and a short-lived reload marker in X’s same-tab session storage. Manual continuation briefly stores post and account identifiers and a paging cursor in the tab’s session storage. No analytics or third-party feed service is used.
 
-[Detailed guide](GUIDE.txt) · [Build and test instructions](BUILD.md)
+[Detailed guide](GUIDE.txt) · [Build and test instructions](BUILD.md) · [Privacy policy](PRIVACY.md) · [Release notes](CHANGELOG.md)
 
 Independent project, unaffiliated with X.
 
@@ -63,3 +77,4 @@ Independent project, unaffiliated with X.
 If this extension has made your Following feed more enjoyable, you can shout me a coffee. Thanks for supporting the time I spend keeping it working as X changes.
 
 [![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ashotauro)
+

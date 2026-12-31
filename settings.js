@@ -1,6 +1,14 @@
 (()=>{
  const api=globalThis.browser || chrome;
  let buffer='',report='',enabled=true;
+ const bypassKey='affx-filter-bypassed', toggleReloadKey='affx-filter-toggle-reload';
+ let bypass=false, toggleReload=false, switching=false;
+ try{
+   bypass=sessionStorage.getItem(bypassKey)==='1';
+   toggleReload=sessionStorage.getItem(toggleReloadKey)==='1';
+   sessionStorage.removeItem(toggleReloadKey);
+ }catch{}
+ enabled=!bypass;
  function currentTab(){
    if(!['/home','/home/','/'].includes(location.pathname))return 'Outside Home';
    const label=n=>(n.getAttribute('aria-label')||n.textContent||'').trim().replace(/\s+/g,' ');
@@ -45,21 +53,18 @@
    return 'Home · tab unconfirmed';
  }
  let available=false,prefs={},button,queued=false,ended=false,armed=false,busy=false,stalled=false;
- let timer=null,ready=false,target=new Set(),viewed=new Set(),hops=0,priorY=0,done=false;
+ let timer=null,ready=false,viewed=new Set(),hops=0,priorY=0;
  const progressKey='dh25-progress';
  try{
    const saved=JSON.parse(sessionStorage.getItem(progressKey)||'null');
    sessionStorage.removeItem(progressKey);
-   if(saved?.until>Date.now()&&Array.isArray(saved.viewed)){
+   if(!bypass&&!toggleReload&&saved?.until>Date.now()&&Array.isArray(saved.viewed)){
      viewed=new Set(saved.viewed);hops=Number(saved.hops)||0;
    }
  }catch{}
  const checked=new WeakMap();
  const history=new Map(),masked=new Set();
- function covered(){return target.size>0&&[...target].every(h=>viewed.has(h));}
- function progress(){
-   return target.size?[...target].filter(h=>viewed.has(h)).length+' of '+target.size+' listed accounts seen.':viewed.size+' accounts seen.';
- }
+ function progress(){return viewed.size+' accounts seen.';}
  function cancelTimer(){if(timer!==null){clearTimeout(timer);timer=null;}}
  function atBottom(){return document.documentElement.scrollHeight-window.innerHeight-window.scrollY<=48;}
  function safe(){
@@ -67,7 +72,7 @@
    return ready&&enabled&&!document.hidden&&currentTab()==='Following'&&atBottom()&&!document.querySelector('[role="dialog"],[contenteditable="true"]:focus,[data-testid="tweetTextarea_0"]:not(:empty) [data-text="true"]');
  }
  function advance(){
-   if(!available||busy||!safe()||covered())return;
+   if(!available||busy||!safe())return;
    cancelTimer();busy=true;
    try{sessionStorage.setItem(progressKey,JSON.stringify({until:Date.now()+30000,viewed:[...viewed],hops:hops+1}));}catch{}
    window.postMessage({source:'dh24-continue'},location.origin);
@@ -88,14 +93,58 @@
    if(queued||typeof requestAnimationFrame!=='function')return;
    queued=true;setTimeout(()=>requestAnimationFrame(()=>{queued=false;review();}),230);
  }
+ // Only act on entry. A tab change inside Home is a user choice.
+ const home=()=>['/','/home','/home/'].includes(location.pathname);
+ let onHome=home(),pendingHome=onHome;
+ function routeChanged(){
+   if(home()!==onHome) pendingHome=onHome=home();
+ }
+ function respectChoice(event){
+   routeChanged();
+   if(!pendingHome||!event.isTrusted||!event.target?.closest)return;
+   const tab=event.target.closest('[role="tab"],[role="tablist"],[data-testid="ScrollSnap-List"]');
+   if(tab||/^(For you|Following)$/i.test(event.target.textContent?.trim()))pendingHome=false;
+ }
+ window.addEventListener('pointerdown',respectChoice,true);
+ window.addEventListener('click',respectChoice,true);
+ window.addEventListener('keydown',respectChoice,true);
+ window.addEventListener('popstate',schedule);
+ window.navigation?.addEventListener('currententrychange',()=>{routeChanged();schedule();});
+ function selectFollowing(tab){
+   routeChanged();
+   if(!pendingHome||!ready)return;
+   if((prefs.openFollowing===false&&!toggleReload)||tab==='Following'){pendingHome=false;toggleReload=false;return;}
+   if(tab!=='For you'||document.querySelector('[role="dialog"]'))return;
+   const candidates=document.querySelectorAll('[role="tab"],[role="tablist"] a,[role="tablist"] button,main a[href="/home"],main span');
+   for(const node of candidates){
+     if(node.closest('article,aside,[role="article"],[role="dialog"]'))continue;
+     const label=(node.getAttribute('aria-label')||node.textContent||'').trim();
+     if(!/^Following(?:$|[ ,·])/i.test(label))continue;
+     const box=node.getBoundingClientRect();
+     if(!box.width||!box.height||box.top < -4||box.top>180)continue;
+     const target=node.closest('[role="tab"],button,a,[role="button"]')||node;
+     if(target.matches('a')&&new URL(target.href,location.href).pathname!=='/home')continue;
+     const strip=target.closest('[role="tablist"],[data-testid="ScrollSnap-List"],nav');
+     if(strip?!/For\s*you/i.test(strip.textContent):
+       ![...document.querySelectorAll('main span,main [role="tab"]')].some(peer=>
+         !peer.closest('article,aside')&&/^For\s*you$/i.test(peer.textContent.trim())&&
+         Math.abs(peer.getBoundingClientRect().top-box.top)<15))continue;
+     pendingHome=false;toggleReload=false;
+     target.click();
+     return;
+   }
+ }
  function review(){
-   const active=enabled&&currentTab()==='Following';
+   const tab=currentTab();
+   selectFollowing(tab);
+   const active=enabled&&tab==='Following';
    if(!button){
      button=document.createElement('button');button.type='button';
      button.setAttribute('aria-live','polite');
+     button.setAttribute('data-affx-bottom','');
      button.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483640;border:1px solid #80b4b5;border-radius:24px;padding:12px 19px;background:#104f58;color:white;font:600 15px system-ui;cursor:pointer;box-shadow:0 3px 14px #0004;max-width:90vw';
      button.onclick=()=>{
-       if(done||ended||!available){location.reload();return;}
+       if(ended||!available){location.reload();return;}
        
        if(!busy){stalled=false;advance();}
      };
@@ -124,12 +173,11 @@
    for(const a of masked)if(!next.has(a))a.removeAttribute('data-dh24-skip');
    masked.clear();for(const a of next)masked.add(a);
    const near=active&&atBottom();
-   done=covered();
-   button.hidden=!near||(!available&&!ended&&!done&&!stalled&&!busy);
-   const title=done?'You’re all caught up · All listed accounts seen · Start over':
-     ended?(target.size?'End of available posts · '+progress()+' Start over':'You’re all caught up on available posts · Start over'):
+   button.hidden=!near||(!available&&!ended&&!stalled&&!busy);
+   const title=ended?'You’re all caught up on available posts · Start over':
      busy?'Loading older posts…':stalled?'Loading paused · Retry':'Continue from here';
    if(button.textContent!==title)button.textContent=title;
+   refreshControls?.();
 
  }
  if(typeof MutationObserver!=='undefined'){
@@ -142,10 +190,40 @@
    };
    if(document.body)init();else document.addEventListener('DOMContentLoaded',init,{once:true});
  }
+ function toggleFilter(){
+   if(!ready||prefs.enabled===false||switching||currentTab()!=='Following')return false;
+   try{
+     // Discard continuation so the new mode starts at X's normal first page.
+     sessionStorage.removeItem('dh24-next');
+     sessionStorage.removeItem(progressKey);
+     sessionStorage.setItem(toggleReloadKey,'1');
+     if(bypass)sessionStorage.removeItem(bypassKey);
+     else sessionStorage.setItem(bypassKey,'1');
+   }catch{return false;}
+   switching=true;
+   bypass=!bypass;
+   // Stop filtering immediately while the current document is being replaced.
+   // Re-enabling starts on the new document, not on the partly loaded old feed.
+   enabled=false;
+   cancelTimer();
+   for(const a of masked)a.removeAttribute('data-dh24-skip');
+   masked.clear();
+   if(button)button.hidden=true;
+   window.postMessage({source:'dh20-config',config:{...prefs,enabled:false}},location.origin);
+   location.reload();
+   return true;
+ }
+ let refreshControls;
  const send=async()=>{const {dhNativeSettings={}}=await api.storage.local.get('dhNativeSettings');
- enabled=dhNativeSettings.enabled!==false;prefs=dhNativeSettings;ready=true;
- target=new Set((prefs.roster||'').split(/[\s,]+/).map(v=>v.replace(/^@/,'').toLowerCase()).filter(v=>/^\w{1,15}$/.test(v)));schedule();
- window.postMessage({source:'dh20-config',config:{...dhNativeSettings,roster:undefined}},location.origin);};
+ enabled=!switching&&!bypass&&dhNativeSettings.enabled!==false;prefs=dhNativeSettings;ready=true;
+ schedule();
+ const config={...dhNativeSettings,enabled};
+ delete config.roster;
+ window.postMessage({source:'dh20-config',config},location.origin);};
+ if(typeof startFeedTimer==='function')refreshControls=startFeedTimer(api,currentTab,{
+   state:()=>ready&&prefs.enabled!==false&&(prefs.showFilterToggle!==false||bypass||switching)?{enabled:!bypass,switching}:null,
+   toggle:toggleFilter
+ });
  window.addEventListener('message',e=>{
  if(e.source!==window||e.origin!==location.origin)return;
  if(e.data?.source==='dh20-ready')send();
@@ -155,10 +233,14 @@
  api.runtime.onMessage.addListener((m,s,respond)=>{
  if(m==='report'){
    const tab=currentTab();
-   const msg=!enabled?'Filtering is off.':tab==='For you'||tab==='Outside Home'?'Filtering only applies to Following.':report||'No matching response captured yet. Loaded posts may be cached.';
+   const msg=!enabled?(bypass?'Filtering is temporarily off in this tab.':'Filtering is off.'):tab==='For you'||tab==='Outside Home'?'Filtering only applies to Following.':report||'No matching response captured yet. Loaded posts may be cached.';
    respond(tab+' · '+msg+(tab==='Following'&&ready?' '+progress()+' '+buffer:''));
  }
- if(m==='reload'){respond(true);location.reload();}
+ if(m==='reload'){
+   // Saving options takes precedence over the temporary bypass in this tab.
+   try{sessionStorage.removeItem(bypassKey);sessionStorage.removeItem(toggleReloadKey);}catch{}
+   respond(true);location.reload();
+ }
  });
  api.storage.onChanged.addListener(ch=>{if(ch.dhNativeSettings)send();});
  send();

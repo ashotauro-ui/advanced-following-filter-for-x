@@ -4,7 +4,7 @@ async function test(firefox){
   const created=[],messages=[];
   let installed,click,choose,item,stored,closed=false;
   const api={
-    runtime:{getURL:p=>(firefox?'moz':'chrome')+'-extension://sample/'+p,onInstalled:{addListener:f=>installed=f}},
+    runtime:{onMessage:{addListener(){}},getURL:p=>(firefox?'moz':'chrome')+'-extension://sample/'+p,onInstalled:{addListener:f=>installed=f}},
     action:{onClicked:{addListener:f=>click=f}},
     tabs:{create:opts=>created.push(opts.url),sendMessage:async(id,msg)=>{messages.push([id,msg]);return msg==='reload'?true:'Following';}},
     storage:{local:{get:async()=>({dhNativeSettings:{rank:'hourly'}}),set:async v=>stored=v}},
@@ -18,7 +18,8 @@ async function test(firefox){
   choose({menuItemId:item.id},{id:19});
   assert.equal(created[1],api.runtime.getURL('popup.html?source=19'));
   for(const search of ['?source=19','']){
-    const fields={rank:{id:'rank',addEventListener(){}},display:{id:'display',value:'recent',addEventListener(){}},hourHint:{},save:{},status:{}};
+    const fields={timeEnabled:{addEventListener(){}},clockFields:{},rank:{id:'rank',addEventListener(){}},display:{id:'display',value:'recent',addEventListener(){}},hourHint:{},save:{},status:{}};
+    fields.rank.closest=fields.display.closest=()=>null;
     const document={querySelectorAll:()=>[fields.rank,fields.display],getElementById:id=>fields[id]};
     messages.length=0;closed=false;
     await vm.runInNewContext(source('popup'),{...env,location:{search},window:{close(){closed=true}},document,URLSearchParams,setInterval(){}});

@@ -1,4 +1,37 @@
-Advanced Following Filter for X.com 1.1.0 for desktop Chrome, Edge and Firefox (temporary installation)
+X.com Following Filter and Time Limiter 1.3.3 for desktop Chrome, Edge and Firefox (temporary installation)
+
+QUICK FILTER TOGGLE
+Choose Disable filter beside the Following countdown to reload X's normal
+unfiltered feed, or Enable filter to restore your saved preferences.
+The button works even when the countdown or timer is off and is not shown
+on the time-limit block screen. Both actions reload from the start.
+Posts are restored if X supplies them again. The per-tab bypass survives
+ordinary refreshes but not closing the tab or saving options from that tab.
+The timer's accumulated usage and saved filter preferences are unchanged.
+Uncheck Show quick filter toggle in options to hide it. A different tab
+already bypassed keeps Enable filter until it is re-enabled or closed.
+The Filter Following checkbox remains the global filter on/off control.
+
+FEED TIME LIMIT
+Open an X tab, right-click X TOP and choose Filter settings. Enable the
+time limit, set Daily minutes to 1 for a quick test and save. Keep the
+feed in focus and scroll. Try the five-minute extension or turn off the
+timer afterwards. Increasing your daily minutes preserves time already used.
+
+The timer is independent of the post filter. Select both Home feeds or
+one English-labelled tab. Both covers the Home page including pinned
+timelines. Other paths (messages, profiles, search and bookmarks) stay open.
+The allowance is shared across tabs in one browser profile, across X
+accounts. It pauses when unfocused, hidden or idle for 60 seconds. Timing
+is approximate to the second. A session limit of 0 disables session limits.
+A five-minute break resets session use. The daily reset uses local time.
+A warning appears briefly even if the regular countdown is hidden.
+With overrides enabled, each click after expiry permits five more minutes.
+This is a self-management tool. Changing settings or disabling the extension
+can restore access. The block hides the feed and does not stop X networking.
+Usage totals, extra time and timer timestamps stay in extension local storage.
+
+Always open X.com on Following is enabled by default. It selects Following once when entering Home with English tabs. Switch to For You freely or disable the option in Filter settings.
 
 Choose Select by > Engagement per hour and Save and reload X.
 The score is (likes + 2 × reposts + 2 × replies) divided by the age in
@@ -14,7 +47,7 @@ The first page appears without waiting for older batches by default.
 Enable the optional wait to include batches ready within 20 seconds.
 Preloading continues while you read. When X requests a
 matching next page, available batches are combined and ranked before display.
-There is no automatic scrolling or automatic reload. Continue from here
+There is no automatic scrolling. The quick filter toggle reloads only when clicked. Continue from here
 remains a manual fallback that reloads the tab if native paging stalls.
 
 Preload older batches defaults to 12. Choose 4, 12, 30 or Off. Save and
@@ -29,14 +62,6 @@ loading. The settings page reports the queue status when available.
 The in-page notice appears at the bottom when X explicitly signals the end
 of available results. X may never emit that signal. A stalled feed, error or
 empty batch does not prove you have seen every account.
-
-For the account check, expand Track specific accounts and paste the handles
-you follow. Save and reload X. The settings page tracks progress across manual
-continuations. The completion notice appears once every listed account has
-had a recognised post on screen and you reach the bottom. Visibility does
-not establish that you read the post. A missing or inactive account can
-leave the list incomplete. The list stays in local extension storage and
-does not update automatically. No separate requests are made to profiles.
 
 Continuation briefly places a cursor, selected post IDs, viewed account handles and
 ID aliases in X's same-tab session storage, accessible to page scripts.
@@ -54,7 +79,7 @@ This extension does not independently fetch your follow list or visit profiles.
 Uncheck Show latest older post if none qualify to restore a strict time window.
 
 For Chromium browsers, replace the old extension files in the folder containing manifest.json.
-Reload Advanced Following Filter for X.com at chrome://extensions, then refresh X and select
+Reload X.com Following Filter and Time Limiter at chrome://extensions, then refresh X and select
 Following. If installing from scratch, extract the archive, enable Developer
 mode and use Load unpacked on the folder containing manifest.json.
 
@@ -62,7 +87,7 @@ Click X TOP to open X.com in a new tab. Right-click the icon on an X tab
 and choose Filter settings to see the latest batch
 counts and change options. Save and reload X applies them to a fresh feed.
 If X rejects the larger count, choose X default. To see the full timeline,
-turn off Filter Following and save. Disable the extension and reload X to
+click Disable filter on Following, or turn off Filter Following and save. Disable the extension and reload X to
 remove the network hooks entirely.
 
 How it works

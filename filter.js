@@ -1,14 +1,17 @@
 (()=>{
   'use strict';
   const defaults={initial:false,display:'hourly',depth:12,enabled:true,fallback:true,limit:1,hours:24,rank:'engagement',reposts:false,replies:false,count:100};
-  let config={...defaults};
+  const bypassKey='affx-filter-bypassed';
+  let bypass=false;
+  try{bypass=sessionStorage.getItem(bypassKey)==='1';}catch{}
+  let config={...defaults,enabled:!bypass};
   const delivered=new Map();
   const resumeKey='dh24-next';
   let bottom='',pending=null,lastUsed='';
   try{
     const raw=sessionStorage.getItem(resumeKey);
     sessionStorage.removeItem(resumeKey);
-    if(raw){
+    if(raw&&!bypass){
       const saved=JSON.parse(raw);
       if(saved.until>Date.now()&&typeof saved.cursor==='string'&&saved.cursor.length<8192&&Array.isArray(saved.seen))pending=saved;
     }
@@ -143,7 +146,7 @@
     }
     if(e.data?.source!=='dh20-config')return;
     const v=e.data.config||{};
-    config={initial:v.waitForPreload===true,display:['hourly','engagement','recent'].includes(v.display)?v.display:'hourly',depth:[0,4,12,30].includes(v.depth)?v.depth:12,enabled:v.enabled!==false,limit:[1,2,3].includes(v.limit)?v.limit:1,
+    config={initial:v.waitForPreload===true,display:['hourly','engagement','recent'].includes(v.display)?v.display:'hourly',depth:[0,4,12,30].includes(v.depth)?v.depth:12,enabled:!bypass&&v.enabled!==false,limit:[1,2,3].includes(v.limit)?v.limit:1,
       hours:[12,24,48,168,720].includes(v.hours)?v.hours:24,count:[0,50,100].includes(v.count)?v.count:100,
       rank:['likes','recent','rate','engagement','hourly'].includes(v.rank)?v.rank:'engagement',
       fallback:v.fallback!==false,replies:v.replies===true,reposts:v.reposts===true};
